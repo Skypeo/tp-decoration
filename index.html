@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP Décoration — Peintre en bâtiment près de Maubeuge</title>
+<meta name="description" content="TP Décoration, votre entreprise artisanale de peinture en bâtiment à Neuf-Mesnil. Peinture intérieure, extérieure, revêtement mural et de sol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-dark: #174470;
+  --blue-mid: #5a9ac1;
+  --blue-soft: #a2cddd;
+  --teal: #68ccd1;
+  --ice: #edf1f9;
+  --cream: #f6f8fc;
+  --white: #ffffff;
+  --dark: #0f2d4a;
+  --grey: #5e7a94;
+  --grey-light: #8fa6bb;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-2xl: 48px;
+  --r-pill: 100px;
+
+  --font-head: 'Crimson Pro', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --max-w: 1260px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Soft UI shadows — teintées bleu */
+  --shadow-up: -6px -6px 16px rgba(255,255,255,0.7), 6px 6px 16px rgba(23,68,108,0.08);
+  --shadow-soft: 0 8px 32px rgba(23,68,108,0.07), 0 2px 8px rgba(23,68,108,0.04);
+  --shadow-hover: 0 16px 48px rgba(23,68,108,0.1), 0 4px 12px rgba(23,68,108,0.05);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--cream);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{border:none;cursor:pointer;font-family:inherit;background:none}
+ul{list-style:none}
+
+/* ═══════ TEXTURE PEINTURE — effet mur peint au rouleau ═══════ */
+/* Couche 1 : traces de rouleau verticales — empreinte caractéristique du métier */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+  opacity:0.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1200'%3E%3Cfilter id='roller'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.4 0.012' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.54  0 0 0 0 0.68  0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23roller)'/%3E%3C/svg%3E");
+  background-size:800px 1200px;
+  mix-blend-mode:multiply;
+}
+/* Couche 2 : micro-grain de peinture séchée — texture matte */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+  opacity:0.1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='driedpaint'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' seed='22'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.4  0 0 0 0 0.55  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23driedpaint)'/%3E%3C/svg%3E");
+  background-size:400px 400px;
+  mix-blend-mode:multiply;
+}
+
+/* Éléments en relief : isolation pour bloquer la texture */
+.hero-img-wrap,.hero-float,.about-img,.service-img,.gallery-img,.c-card,.nav,.mobile-ov,.pullquote{
+  isolation:isolate;z-index:9999;
+}
+
+/* ═══════ WAVES — transitions peinture entre sections ═══════ */
+.wave-divider{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  line-height:0;
+  z-index:3;
+}
+.wave-divider svg{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:50px;
+}
+.wave-divider.flip{transform:scaleY(-1)}
+
+/* ═══════ NAV — pill flottante ═══════ */
+.nav{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:200;
+  background:rgba(246,248,252,0.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(162,205,221,0.25);border-radius:var(--r-pill);
+  padding:10px 14px 10px 20px;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--shadow-soft);transition:top 0.5s var(--ease);
+}
+.nav.hidden{top:-80px}
+.nav-logo{height:36px;border-radius:var(--r-sm)}
+.nav-sep{width:1px;height:18px;background:var(--blue-soft);margin:0 8px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{
+  font-size:0.78rem;font-weight:500;color:var(--grey);
+  padding:8px 14px;border-radius:var(--r-pill);transition:background 0.3s,color 0.3s;white-space:nowrap;
+}
+.nav-links a:hover{background:rgba(23,68,108,0.06);color:var(--blue-dark)}
+.nav-cta{background:var(--blue-dark)!important;color:var(--white)!important;font-weight:600!important;
+  box-shadow:0 2px 12px rgba(23,68,108,0.2);transition:background 0.3s,transform 0.2s!important}
+.nav-cta:hover{background:var(--dark)!important;transform:scale(1.04)}
+.hamburger{display:none;padding:8px;border-radius:var(--r-sm);flex-direction:column;gap:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-ov{
+  position:fixed;inset:0;z-index:190;background:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  opacity:0;pointer-events:none;transition:opacity 0.4s var(--ease);
+}
+.mobile-ov.open{opacity:1;pointer-events:auto}
+.mobile-ov a{font-family:var(--font-head);font-size:clamp(1.4rem,4vw,2rem);color:var(--dark);transition:color 0.3s}
+.mobile-ov a:hover{color:var(--blue-mid)}
+
+/* ═══════ HERO — split asymétrique ═══════ */
+.hero{min-height:100dvh;padding:130px 24px 80px;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--cream)}
+.hero-inner{max-width:var(--max-w);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero-text{z-index:2}
+.hero-overtitle{
+  font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.2em;
+  color:var(--blue-mid);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.hero-overtitle::before{content:'';width:36px;height:2px;background:var(--blue-mid);border-radius:2px}
+.hero-h1{
+  font-family:var(--font-head);font-size:clamp(2.6rem,5.5vw,4.8rem);
+  line-height:1.05;letter-spacing:-0.02em;color:var(--dark);margin-bottom:20px;font-weight:600;
+}
+.hero-h1 em{font-style:italic;color:var(--blue-mid);font-weight:400}
+.hero-h1 .hero-loc{
+  display:block;font-family:var(--font-body);font-style:italic;font-weight:400;
+  font-size:0.22em;letter-spacing:0.01em;color:var(--grey-light);margin-top:14px;
+}
+.hero-desc{font-size:1.02rem;line-height:1.75;color:var(--grey);max-width:440px;margin-bottom:32px}
+.hero-desc strong{color:var(--dark);font-weight:600}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;
+  background:var(--white);border:1px solid var(--blue-soft);border-radius:var(--r-pill);
+  font-size:0.75rem;font-weight:500;color:var(--grey);box-shadow:var(--shadow-up);
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-main{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--blue-dark);color:var(--white);padding:15px 30px;border-radius:var(--r-md);
+  font-size:0.92rem;font-weight:600;box-shadow:0 6px 24px rgba(23,68,108,0.2);
+  transition:background 0.3s,transform 0.25s var(--ease-spring),box-shadow 0.3s;
+}
+.btn-main:hover{background:var(--dark);transform:translateY(-3px) scale(1.02);box-shadow:0 12px 32px rgba(23,68,108,0.25)}
+.btn-main:active{transform:translateY(0) scale(0.98)}
+.btn-main svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;color:var(--dark);padding:15px 24px;
+  font-size:0.92rem;font-weight:500;border:1.5px solid var(--blue-soft);border-radius:var(--r-md);
+  transition:border-color 0.3s,color 0.3s,background 0.3s;
+}
+.btn-ghost:hover{border-color:var(--blue-dark);color:var(--blue-dark);background:rgba(23,68,108,0.03)}
+
+/* Hero image */
+.hero-visual{position:relative}
+.hero-img-wrap{
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 32px 72px rgba(23,68,108,0.12),0 8px 20px rgba(23,68,108,0.06);
+}
+.hero-img-wrap img{width:100%;height:480px;object-fit:cover}
+.hero-float{
+  position:absolute;bottom:-40px;left:-44px;width:200px;border-radius:var(--r-lg);
+  overflow:hidden;border:5px solid var(--cream);box-shadow:var(--shadow-hover);z-index:4;
+  transition:transform 0.5s var(--ease);
+}
+.hero-float:hover{transform:translateY(-6px) rotate(-1deg)}
+.hero-float img{width:100%;height:160px;object-fit:cover}
+
+/* Badge nuancier — pastille peintre */
+.paint-chip{
+  position:absolute;top:-16px;right:-14px;z-index:10000;
+  width:100px;padding:14px 12px 16px;
+  background:var(--blue-dark);
+  border-radius:var(--r-md) var(--r-md) var(--r-lg) var(--r-lg);
+  box-shadow:0 8px 24px rgba(23,68,108,0.25);
+  text-align:center;
+  transition:transform 0.4s var(--ease);
+}
+.paint-chip:hover{transform:translateY(-4px) rotate(2deg)}
+/* Trou de nuancier */
+.paint-chip::before{
+  content:'';display:block;width:10px;height:10px;
+  border-radius:50%;background:var(--cream);
+  margin:0 auto 10px;opacity:0.5;
+}
+.paint-chip .chip-year{
+  font-family:var(--font-head);font-size:1.5rem;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.paint-chip .chip-label{
+  font-size:0.55rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.12em;color:var(--blue-soft);margin-top:4px;
+}
+
+/* ═══════ STATS ═══════ */
+.stats{background:var(--blue-dark);padding:48px 24px 52px;position:relative;overflow:hidden}
+.stats::after{content:'';position:absolute;top:0;right:0;width:40%;height:100%;background:radial-gradient(ellipse at right,rgba(104,204,209,0.08),transparent 70%);pointer-events:none}
+.stats-inner{max-width:var(--max-w);margin:0 auto;display:flex;justify-content:space-between;gap:24px}
+.stat{text-align:center;flex:1;position:relative}
+.stat+.stat::before{content:'';position:absolute;left:0;top:10%;height:80%;width:1px;background:rgba(255,255,255,0.08)}
+.stat-val{font-family:var(--font-head);font-size:clamp(2rem,3.5vw,2.8rem);color:var(--white);font-weight:600}
+.stat-val .acc{color:var(--teal)}
+.stat-desc{font-size:0.78rem;color:var(--blue-soft);margin-top:6px}
+
+/* ═══════ ABOUT — zigzag ═══════ */
+.about{padding:130px 24px;background:var(--cream);position:relative;overflow:hidden}
+.about-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;position:relative;z-index:2}
+.about-img{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-hover)}
+.about-img img{width:100%;height:420px;object-fit:cover}
+.section-tag{
+  display:inline-flex;align-items:center;gap:10px;font-size:0.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;color:var(--blue-mid);margin-bottom:18px;
+}
+.section-tag::before{content:'';width:32px;height:2px;background:var(--blue-mid);border-radius:2px}
+.about-content h2{font-family:var(--font-head);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.2;margin-bottom:22px;font-weight:600}
+.about-content h2 em{font-style:italic;color:var(--blue-mid);font-weight:400}
+.body-text{font-size:0.95rem;line-height:1.8;color:var(--grey);margin-bottom:14px;max-width:520px}
+/* Pull quote */
+.pullquote{
+  background:var(--blue-dark);color:var(--white);border-radius:var(--r-xl);padding:32px 28px;
+  position:relative;margin-top:36px;overflow:hidden;
+}
+.pullquote::before{content:'\AB';position:absolute;top:-10px;left:18px;font-family:var(--font-head);font-size:5rem;color:var(--teal);opacity:0.25;line-height:1}
+.pullquote p{font-size:1rem;font-style:italic;line-height:1.6;position:relative;z-index:1}
+.pullquote cite{display:block;font-style:normal;font-size:0.75rem;color:var(--blue-soft);margin-top:12px;font-weight:600}
+
+/* ═══════ SERVICES — zigzag alterné ═══════ */
+.services{padding:120px 24px;background:var(--white);position:relative;overflow:hidden}
+.services-inner{max-width:var(--max-w);margin:0 auto;position:relative;z-index:2}
+.services-head{text-align:center;margin-bottom:72px}
+.services-head h2{font-family:var(--font-head);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.2;font-weight:600}
+.services-head p{font-size:0.95rem;color:var(--grey);max-width:520px;margin:16px auto 0;line-height:1.6}
+.svc-block{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:80px}
+.svc-block:nth-child(even) .service-img{order:2}
+.svc-block:nth-child(even) .svc-text{order:1}
+.service-img{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-soft)}
+.service-img img{width:100%;height:340px;object-fit:cover;transition:transform 0.7s var(--ease)}
+.service-img:hover img{transform:scale(1.05)}
+.svc-text h3{font-family:var(--font-head);font-size:clamp(1.2rem,2vw,1.7rem);font-weight:600;margin-bottom:14px}
+.svc-text p{font-size:0.92rem;line-height:1.75;color:var(--grey);margin-bottom:12px}
+.svc-num{
+  font-family:var(--font-head);font-size:3.5rem;font-weight:700;
+  color:var(--ice);line-height:1;margin-bottom:12px;
+  -webkit-text-stroke:1px var(--blue-soft);
+}
+
+/* ═══════ GALLERY — mosaic 3 images ═══════ */
+.gallery{padding:100px 24px 120px;background:var(--ice);position:relative;overflow:hidden}
+.gallery-inner{max-width:var(--max-w);margin:0 auto;position:relative;z-index:2}
+.gallery-grid{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;
+}
+.gallery-img{border-radius:var(--r-lg);overflow:hidden;position:relative}
+.gallery-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ease)}
+.gallery-img:hover img{transform:scale(1.06)}
+.gallery-img:first-child{grid-row:span 2}
+.gallery-img .g-label{
+  position:absolute;bottom:12px;left:12px;background:rgba(15,45,74,0.7);backdrop-filter:blur(6px);
+  color:var(--white);padding:6px 14px;border-radius:var(--r-pill);font-size:0.7rem;font-weight:600;
+}
+
+/* ═══════ CTA ═══════ */
+.cta-band{padding:90px 24px;background:var(--blue-dark);text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(104,204,209,0.07),transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(90,154,193,0.05),transparent 50%);pointer-events:none}
+.cta-band h2{font-family:var(--font-head);font-size:clamp(1.6rem,3.5vw,2.8rem);color:var(--white);margin-bottom:14px;font-weight:600;position:relative}
+.cta-band .cta-sub{font-size:1rem;color:var(--blue-soft);max-width:460px;margin:0 auto 36px;line-height:1.6;position:relative}
+.cta-band .btn-main{font-size:1rem;padding:17px 36px;position:relative;background:var(--teal);box-shadow:0 6px 24px rgba(104,204,209,0.25)}
+.cta-band .btn-main:hover{background:#50b8bd}
+
+/* ═══════ CONTACT ═══════ */
+.contact{padding:120px 24px;background:var(--cream);position:relative;overflow:hidden}
+.contact-inner{max-width:var(--max-w);margin:0 auto;position:relative;z-index:2}
+.contact h2{font-family:var(--font-head);font-size:clamp(1.5rem,2.6vw,2.2rem);text-align:center;margin-bottom:52px;font-weight:600}
+.c-card{
+  background:var(--white);border-radius:var(--r-2xl);padding:44px 36px;
+  box-shadow:var(--shadow-up);border:1px solid rgba(162,205,221,0.15);
+  max-width:700px;margin:0 auto;transition:transform 0.5s var(--ease),box-shadow 0.5s;
+}
+.c-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.c-card h3{font-family:var(--font-head);font-size:1.2rem;font-weight:600;margin-bottom:24px;text-align:center}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.c-row{display:flex;align-items:flex-start;gap:12px}
+.c-row svg{width:18px;height:18px;flex-shrink:0;stroke:var(--blue-mid);fill:none;stroke-width:2;margin-top:3px}
+.c-row .c-info{font-size:0.88rem;color:var(--grey);line-height:1.5}
+.c-row .c-info strong{display:block;color:var(--dark);font-weight:600;margin-bottom:2px;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em}
+.c-row .c-info a{color:var(--blue-mid);font-weight:500;transition:opacity 0.3s}
+.c-row .c-info a:hover{opacity:0.7}
+.c-hours{margin-top:20px;padding-top:20px;border-top:1px solid var(--ice);text-align:center}
+.c-hours h4{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--dark);margin-bottom:8px}
+.c-hours p{font-size:0.82rem;color:var(--grey);line-height:1.6}
+
+/* ═══════ FOOTER ═══════ */
+.footer{background:var(--dark);padding:36px 24px}
+.footer-inner{max-width:var(--max-w);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.footer-copy{font-size:0.78rem;color:var(--grey-light)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:0.75rem;color:var(--grey-light);transition:color 0.3s}
+.footer-links a:hover{color:var(--white)}
+
+/* ═══════ SCROLL REVEAL ═══════ */
+.rv{opacity:0;transition:opacity 0.9s var(--ease),transform 0.9s var(--ease)}
+.rv.up{transform:translateY(50px)}
+.rv.left{transform:translateX(-50px)}
+.rv.right{transform:translateX(50px)}
+.rv.scale{transform:scale(0.88)}
+.rv.visible{opacity:1;transform:none}
+.d1{transition-delay:0.08s}.d2{transition-delay:0.16s}.d3{transition-delay:0.24s}.d4{transition-delay:0.32s}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr}.hero-visual{max-width:560px}
+  .about-inner{grid-template-columns:1fr;gap:40px}.about-img{order:-1}
+  .svc-block{grid-template-columns:1fr;gap:32px}
+  .svc-block:nth-child(even) .service-img{order:0}.svc-block:nth-child(even) .svc-text{order:0}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-img:first-child{grid-row:span 1}
+}
+@media(max-width:768px){
+  .nav{top:12px;left:12px;right:12px;transform:none;width:auto}
+  .nav-links,.nav-sep{display:none}.hamburger{display:flex}
+  .hero{min-height:auto;padding:100px 20px 60px}
+  .hero-img-wrap img{height:300px}.hero-float{width:150px;left:-16px;bottom:-24px}
+  .hero-float img{height:110px}.paint-chip{width:80px;padding:10px 8px 12px;top:-12px;right:-8px}
+  .paint-chip .chip-year{font-size:1.1rem}
+  .stats-inner{flex-wrap:wrap}.stat{flex:1 1 45%}.stat+.stat::before{display:none}
+  .c-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .services-head{text-align:left}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .hero-ctas{flex-direction:column;width:100%}
+  .btn-main,.btn-ghost{width:100%;justify-content:center}
+  .hero-float{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="nav">
+  <a href="#"><img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/610466a37100005d8c1fa877-1920w.jpg" alt="TP Decoration" class="nav-logo"></a>
+  <div class="nav-sep"></div>
+  <div class="nav-links">
+    <a href="#about">A propos</a>
+    <a href="#services">Prestations</a>
+    <a href="#gallery">Realisations</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-ov" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">A propos</a>
+  <a href="#services" onclick="closeMenu()">Prestations</a>
+  <a href="#gallery" onclick="closeMenu()">Realisations</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-overtitle">Peinture &middot; Decoration &middot; Revetement</div>
+      <h1 class="hero-h1">
+        Vos peintres en batiment realisent tous vos <em>projets</em>
+        <span class="hero-loc">Neuf-Mesnil &middot; Maubeuge &middot; Nord (59)</span>
+      </h1>
+      <div class="hero-badges">
+        <span class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          15 ans d'experience
+        </span>
+        <span class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Finitions soignees
+        </span>
+      </div>
+      <p class="hero-desc">Tous vos projets de decoration prennent vie grace a vos <strong>peintres en batiment</strong>. Conseils personnalises, service fiable et complet.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-main">Contactez-nous<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+        <a href="#services" class="btn-ghost">Nos prestations</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="paint-chip">
+        <div class="chip-year">2004</div>
+        <div class="chip-label">Depuis</div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/spacejoy-ffFnddUEaL4-unsplash-1920w.jpg" alt="Interieur decore par TP Decoration" loading="eager">
+      </div>
+      <div class="hero-float">
+        <img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/closeup-of-color-swatch-on-table-9bbc05ba-f3788dd2-c4590be5-2880w.jpg" alt="Nuancier de couleurs" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave hero → stats -->
+<div class="wave-divider" style="margin-top:-1px;background:var(--blue-dark)">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C240,65 480,20 720,45 C960,70 1200,15 1440,50 L1440,0 L0,0Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ═══════ STATS ═══════ -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat rv scale"><div class="stat-val"><span class="counter" data-target="15">0</span><span class="acc"> ans</span></div><div class="stat-desc">d'experience</div></div>
+    <div class="stat rv scale d1"><div class="stat-val"><span class="counter" data-target="100">0</span><span class="acc"> km</span></div><div class="stat-desc">de rayon d'intervention</div></div>
+    <div class="stat rv scale d2"><div class="stat-val"><span class="counter" data-target="5">0</span><span class="acc"> metiers</span></div><div class="stat-desc">Peinture, papier peint, sol</div></div>
+  </div>
+</section>
+
+<!-- Wave stats → about -->
+<div class="wave-divider" style="margin-top:-1px;background:var(--cream)">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,55 720,10 1080,40 C1260,55 1380,25 1440,35 L1440,0 L0,0Z" fill="var(--blue-dark)"/>
+  </svg>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img rv left">
+      <img src="https://de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/import/clib/peinture-tpdecoration_fr/dms3rep/multi/180b0570-127e-4e67-912e-23d731dbad97-1600-1600x1200.jpg" alt="Realisation TP Decoration" loading="lazy">
+    </div>
+    <div class="about-content rv right d1">
+      <div class="section-tag">A propos</div>
+      <h2>Une entreprise <em>artisanale</em> de peinture creee en 2004</h2>
+      <p class="body-text">TP Decoration (Travaux Peinture Decoration) est une entreprise artisanale de peinture en batiment creee en 2004, puis reprise en 2019. Specialise dans la peinture, avec une mention plaquiste.</p>
+      <p class="body-text">Accompagnement et conseils personnalises pour concretiser vos projets. Une entreprise de renovation proposant un service complet : peinture interieure et exterieure, revetement mural et de sol.</p>
+      <div class="pullquote rv up d3">
+        <p>Votre professionnel du batiment vous conseille et vous accompagne pour tous vos projets de decoration.</p>
+        <cite>— TP Decoration, Neuf-Mesnil</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave about → services -->
+<div class="wave-divider" style="margin-top:-1px;background:var(--white)">
+  <svg viewBox="0 0 1440 65" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C180,50 420,60 720,30 C1020,0 1260,50 1440,25 L1440,0 L0,0Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ═══════ SERVICES — zigzag ═══════ -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-head">
+      <div class="section-tag rv up" style="justify-content:center;display:flex">Nos prestations</div>
+      <h2 class="rv up d1">Decouvrez les prestations proposees par notre entreprise</h2>
+      <p class="rv up d2">Du sol au plafond, nous intervenons pour tous vos projets de renovation et de decoration.</p>
+    </div>
+
+    <div class="svc-block rv up">
+      <div class="service-img"><img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/89d3de99-cacf-42cd-a227-b1684f5c0bf5-1600-1600x1200-2880w.jpg" alt="Peinture interieure" loading="lazy"></div>
+      <div class="svc-text">
+        <div class="svc-num">01</div>
+        <h3>Peinture interieure</h3>
+        <p>Changez de decor grace a la peinture. Parfois, il suffit de repeindre un simple mur dans une tonalite franche pour habiller la totalite de la piece et affirmer votre deco.</p>
+        <p>L'application de peinture par un peintre qualifie vous assure un resultat impeccable et perenne. Finitions decoratives : stucco, peinture a effet sable.</p>
+      </div>
+    </div>
+
+    <div class="svc-block rv up d1">
+      <div class="service-img"><img src="https://de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/import/clib/peinture-tpdecoration_fr/dms3rep/multi/574ac77d-dc54-484b-af6c-9508b472384e-1600-675x1200.jpg" alt="Peinture exterieure facade" loading="lazy"></div>
+      <div class="svc-text">
+        <div class="svc-num">02</div>
+        <h3>Peinture exterieure</h3>
+        <p>Ne negligez pas les travaux de peinture apres un ravalement de facade. Nous realisons la finition de vos exterieurs : crepi, enduit, lasure de boiseries, volets, portails.</p>
+        <p>Entretien de toiture : demoussage, traitement hydrofuge, peinture speciale toiture.</p>
+      </div>
+    </div>
+
+    <div class="svc-block rv up d2">
+      <div class="service-img"><img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/thanos-pal-9OZfTe-y5T4-unsplash-2880w.jpg" alt="Pose de papier peint" loading="lazy"></div>
+      <div class="svc-text">
+        <div class="svc-num">03</div>
+        <h3>Revetement mural</h3>
+        <p>Une large gamme de motifs et de nuances pour agrémenter votre interieur. Pose de tapisserie, papier peint panoramique, toile a peindre.</p>
+        <p>Le grand retour du papier peint en decoration interieure : possibilite de personnaliser le decor, variete des couleurs, camouflage des petits defauts.</p>
+      </div>
+    </div>
+
+    <div class="svc-block rv up d3">
+      <div class="service-img"><img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/kam-idris-yNBrY4M4atk-unsplash-2880w.jpg" alt="Revetement de sol" loading="lazy"></div>
+      <div class="svc-text">
+        <div class="svc-num">04</div>
+        <h3>Revetement de sol</h3>
+        <p>Nos artisans repeignent votre maison du sol au plafond, mais pas seulement. Pose de parquet flottant, revetement en lame PVC, moquette, linoleum.</p>
+        <p>Grace a leur qualification de soliers moquettistes, ils sont parfaitement en mesure d'installer tous types de revetements de sol pour particuliers et professionnels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave services → gallery -->
+<div class="wave-divider" style="margin-top:-1px;background:var(--ice)">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C300,45 600,60 900,25 C1100,5 1300,40 1440,20 L1440,0 L0,0Z" fill="var(--white)"/>
+  </svg>
+</div>
+
+<!-- ═══════ GALLERY ═══════ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-tag rv up" style="margin-bottom:32px">Nos realisations</div>
+    <div class="gallery-grid">
+      <div class="gallery-img rv scale">
+        <img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/c0d97438-157f-435e-89f6-29cff4ba4c98-1600-ae090c33-2880w.jpg" alt="Realisation peinture" loading="lazy">
+        <span class="g-label">Peinture interieure</span>
+      </div>
+      <div class="gallery-img rv scale d1">
+        <img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/pose_de_bande_de_calicot_et_d_enduit-2880w.JPG" alt="Pose calicot et enduit" loading="lazy">
+        <span class="g-label">Preparation & enduit</span>
+      </div>
+      <div class="gallery-img rv scale d2">
+        <img src="https://le-de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/dms3rep/multi/opt/image1+%283%29-2880w.jpeg" alt="Realisation TP Decoration" loading="lazy">
+        <span class="g-label">Finitions</span>
+      </div>
+      <div class="gallery-img rv scale d3">
+        <img src="https://de.cdn-website.com/f0b31fb08d4e44348dc4e152b061f345/import/clib/peinture-tpdecoration_fr/dms3rep/multi/6ed114fc-a422-4950-a98c-90786827ddc3-1600-1600x1200.jpg" alt="Chantier peinture exterieure" loading="lazy">
+        <span class="g-label">Peinture exterieure</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave gallery → cta -->
+<div class="wave-divider" style="margin-top:-1px;background:var(--blue-dark)">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C200,60 500,15 750,45 C1000,75 1250,20 1440,55 L1440,0 L0,0Z" fill="var(--ice)"/>
+  </svg>
+</div>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-band">
+  <h2 class="rv scale">Besoin d'un devis ?</h2>
+  <p class="cta-sub rv scale d1">TP Decoration se tient a votre disposition pour tous vos projets de peinture, revetement mural et revetement de sol.</p>
+  <a href="#contact" class="btn-main rv scale d2">Prendre un rendez-vous<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+</section>
+
+<!-- Wave cta → contact -->
+<div class="wave-divider" style="margin-top:-1px;background:var(--cream)">
+  <svg viewBox="0 0 1440 55" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C400,50 800,10 1100,35 C1300,50 1400,30 1440,40 L1440,0 L0,0Z" fill="var(--blue-dark)"/>
+  </svg>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag rv up" style="justify-content:center;display:flex">Nous contacter</div>
+    <h2 class="rv up d1">A votre disposition</h2>
+    <div class="c-card rv up d2">
+      <h3>TP Decoration — Neuf-Mesnil</h3>
+      <div class="c-grid">
+        <div class="c-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="c-info"><strong>Adresse</strong>89 rue Jean Jaures<br>59330 Neuf-Mesnil</div>
+        </div>
+        <div class="c-row">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div class="c-info"><strong>Telephone</strong><a href="tel:0327651302">03 27 65 13 02</a><br><a href="tel:0613884299">06 13 88 42 99</a></div>
+        </div>
+        <div class="c-row">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div class="c-info"><strong>Email</strong><a href="mailto:tpdecoration59@gmail.com">tpdecoration59@gmail.com</a></div>
+        </div>
+        <div class="c-row">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="c-info"><strong>Paiement</strong>Cheques bancaires<br>Virements bancaires</div>
+        </div>
+      </div>
+      <div class="c-hours">
+        <h4>Horaires</h4>
+        <p>Lun - Ven : 08h00 - 19h00 &nbsp;|&nbsp; Sam - Dim : Ferme</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">&copy; 2026 TP Decoration SAS</span>
+    <div class="footer-links">
+      <a href="#">Mentions legales</a>
+      <a href="#">Vie privee</a>
+      <a href="#">Info cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ JS ═══════ -->
+<script>
+(function(){
+  const nav=document.getElementById('nav');let lastY=0,ticking=false;
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{const y=window.scrollY;if(y>300)nav.classList.toggle('hidden',y>lastY&&y-lastY>8);else nav.classList.remove('hidden');lastY=y;ticking=false});ticking=true}},{passive:true});
+  const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+  hb.addEventListener('click',()=>{hb.classList.toggle('active');mm.classList.toggle('open');document.body.style.overflow=mm.classList.contains('open')?'hidden':''});
+  window.closeMenu=function(){hb.classList.remove('active');mm.classList.remove('open');document.body.style.overflow=''};
+  const rvEls=document.querySelectorAll('.rv');
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:0.12,rootMargin:'0px 0px -30px 0px'});
+  rvEls.forEach(el=>obs.observe(el));
+  document.querySelectorAll('.counter').forEach(el=>{
+    const cObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){const t=+x.target.dataset.target,d=2000,s=performance.now();(function tick(n){const p=Math.min((n-s)/d,1);x.target.textContent=Math.round(t*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(tick)})(s);cObs.unobserve(x.target)}})},{threshold:0.5});
+    cObs.observe(el);
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+})();
+</script>
+</body>
+</html>
